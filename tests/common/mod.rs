@@ -387,15 +387,15 @@ pub fn build_frame_from_spec(template: &DtsFrameHeader, spec: &JointFrameSpec) -
     // ---- §5.3.2 Audio Coding Header (Table 5-21) ----
     b.push((spec.n_subframes - 1) as u32, 4); // SUBFS
     b.push(1, 3); // PCHS -> 2 channels
-    for ch in 0..2 {
-        b.push((spec.n_subs[ch] - 2) as u32, 5); // SUBS[ch]
+    for n_subs in spec.n_subs {
+        b.push((n_subs - 2) as u32, 5); // SUBS[ch]
     }
     for &nv in &n_vqsub {
         // VQSUB[ch]: nVQSUB = VQSUB + 1; == nSUBS means no HF-VQ.
         b.push((nv - 1) as u32, 5);
     }
-    for ch in 0..2 {
-        b.push(spec.joinx[ch] as u32, 3); // JOINX[ch]
+    for joinx in spec.joinx {
+        b.push(joinx as u32, 3); // JOINX[ch]
     }
     for _ch in 0..2 {
         b.push(3, 2); // THUFF = D4 (raw 2-bit TMODE)
@@ -473,8 +473,8 @@ pub fn build_frame_from_spec(template: &DtsFrameHeader, spec: &JointFrameSpec) -
         // Table 5-28 "High frequency VQ subbands" tail (one factor
         // each) — a single 0..nSUBS ramp here since every coded
         // subband has ABITS > 0.
-        for ch in 0..2 {
-            for n in 0..spec.n_subs[ch] {
+        for n_subs in spec.n_subs {
+            for n in 0..n_subs {
                 b.push(scales_index(n), 6);
             }
         }
