@@ -562,7 +562,7 @@ pub fn decode_audio_data_subframe_at(
 ///   `psc` codewords per active subband;
 /// * the four-sample §D.6 block-code carrier extracts
 ///   `ceil(psc / 4)` words and keeps the first `psc` samples (see
-///   [`extract_subband_audio`]);
+///   `extract_subband_audio`);
 /// * `ABITS = 0` subbands extract nothing, as always;
 /// * the `DSYNC` trailer placement is unchanged — after the last
 ///   (here: partial) subsubframe always, and after every subsubframe
@@ -611,7 +611,7 @@ pub fn decode_audio_data_subframe_partial_at(
 ///   variable it spells `rScale` — a spec-verbatim naming conflation
 ///   (re-verified against the staged PDF by the round-9 extraction
 ///   pass) that the §5.5 HFREQ prose on p.33 resolves: the decoder
-///   picks `nSSC × 8` of the 32 samples "and scale[s] them with the
+///   picks `nSSC × 8` of the 32 samples "and scale\[s\] them with the
 ///   scale factor SCALES". On a termination-frame subframe the valid
 ///   prefix (`(nSSC−1)·8 + PSC` rows) is picked instead — the p.33
 ///   pad rule ("padded with either zeros or 'don't care' … the

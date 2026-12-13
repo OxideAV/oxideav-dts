@@ -28,7 +28,7 @@
 //! consumes) is a follow-up — the §D.8 tables are referenced in the
 //! staged PDF p.238 but not yet transcribed under `docs/audio/dts/`.
 
-/// Total number of entries in the [`raCosMod`] array per
+/// Total number of entries in the `raCosMod` array per
 /// `PreCalCosMod()` (§C.2.5 / `dts-core-extracts.md` §2.3).
 ///
 /// Decomposes as 256 + 256 + 16 + 16 (the four blocks of the
@@ -42,19 +42,19 @@ pub const COS_MOD_LEN: usize = 544;
 /// produced by the cosine-modulation stage.
 pub const NUM_SUBBAND: usize = 32;
 
-/// Start index of Block 1 inside [`raCosMod`]
+/// Start index of Block 1 inside `raCosMod`
 /// (`cos((2i+1)(2k+1) π / 64)`).
 pub const COS_MOD_BLOCK1_START: usize = 0;
 
-/// Start index of Block 2 inside [`raCosMod`]
+/// Start index of Block 2 inside `raCosMod`
 /// (`cos(i(2k+1) π / 32)`).
 pub const COS_MOD_BLOCK2_START: usize = 256;
 
-/// Start index of Block 3 inside [`raCosMod`]
+/// Start index of Block 3 inside `raCosMod`
 /// (`+0.25 / (2·cos((2k+1) π / 128))`).
 pub const COS_MOD_BLOCK3_START: usize = 512;
 
-/// Start index of Block 4 inside [`raCosMod`]
+/// Start index of Block 4 inside `raCosMod`
 /// (`−0.25 / (2·sin((2k+1) π / 128))`).
 pub const COS_MOD_BLOCK4_START: usize = 528;
 

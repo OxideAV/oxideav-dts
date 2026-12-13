@@ -711,7 +711,7 @@ pub fn decode_scales_at(
 /// Unlike the regular SCALES walk, the `JOIN_SCALES` loop does **not**
 /// carry a running `nScaleSum` accumulator: each decoded `QSCALES`
 /// symbol is biased by a fixed `+64` and directly indexes the §D.3
-/// [`crate::join_scale`] table ([`crate::JOIN_SCALE_FACTOR`]). The raw
+/// `crate::join_scale` table ([`crate::JOIN_SCALE_FACTOR`]). The raw
 /// symbol is therefore taken as-is — the Huffman code books emit a
 /// signed value in a small window around zero, and the `+64` bias maps
 /// the zero symbol to the D.3 unity entry (index 64).

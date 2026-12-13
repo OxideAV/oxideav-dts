@@ -141,7 +141,7 @@ fn is_sync_first_byte_candidate(b: u8) -> bool {
 /// The 14-bit variants are matched via the lower-14-bit payloads of
 /// the first three containers (`0x1FFF`, `0x2800`,
 /// top-4-of-`0x07F?`), matching the same widened detection rule the
-/// single-frame parser uses (see [`detect_sync`] in `header.rs`).
+/// single-frame parser uses (see `detect_sync` in `header.rs`).
 ///
 /// The scan is `O(n)`: every byte is visited at most twice (once for
 /// the 4-byte raw-sync check, once for the 6-byte 14-bit-sync
@@ -149,8 +149,8 @@ fn is_sync_first_byte_candidate(b: u8) -> bool {
 /// `offset + 1` is the standard resync pattern.
 ///
 /// Round 165 (2026-05-27) added a one-byte first-byte gate
-/// ([`is_sync_first_byte_candidate`]) before the multi-byte
-/// [`detect_sync`] call so positions whose first byte cannot start
+/// (`is_sync_first_byte_candidate`) before the multi-byte
+/// `detect_sync` call so positions whose first byte cannot start
 /// any documented sync (252 of 256 possible bytes) skip the
 /// multi-byte comparison entirely. The walk order, returned offset,
 /// and matched encoding are unchanged from the round-6 implementation
@@ -564,7 +564,7 @@ pub fn iter_frames_resync(bytes: &[u8]) -> FrameIteratorResync<'_> {
 /// - `7F FE 80 01` — raw big-endian (4 bytes).
 /// - `FE 7F 01 80` — raw little-endian (4 bytes).
 /// - `1F FF E8 00 07 Fx` — 14-bit packed big-endian (6 bytes, matched
-///   on the lower 14 bits of each container per [`detect_sync`]).
+///   on the lower 14 bits of each container per `detect_sync`).
 /// - `FF 1F 00 E8 Fx 07` — 14-bit packed little-endian (6 bytes,
 ///   matched on the lower 14 bits of each container).
 ///
@@ -576,7 +576,7 @@ pub fn iter_frames_resync(bytes: &[u8]) -> FrameIteratorResync<'_> {
 /// next starting on consecutive bytes) are both reported.
 ///
 /// The scan is `O(n)` — each byte is visited at most twice by
-/// [`detect_sync`] (one 4-byte raw check, one 6-byte 14-bit check).
+/// `detect_sync` (one 4-byte raw check, one 6-byte 14-bit check).
 /// Callers that only need the first sync should prefer
 /// [`find_next_sync`] to avoid materialising the result vector.
 ///

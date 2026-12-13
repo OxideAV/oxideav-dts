@@ -459,7 +459,7 @@
 //!   `subsubFrameDRC_Rev2AUX[]` byte is **signed Q2 two's-complement**
 //!   (`dB = (int8)code × 0.25`, linear gain `10^(dB/20)`), per
 //!   `docs/audio/dts/dts-drc-dynrng.md`. The §D.4 table
-//!   ([`DRC_RANGE_MULTIPLIER`] / [`drc_range`]) remains available as
+//!   ([`DRC_RANGE_MULTIPLIER`] / `drc_range`) remains available as
 //!   reference data keyed by its offset-binary printed Index
 //!   (`Index = signed_code + 127`) — do not raw-index it with wire
 //!   codes. Added in round 408 (which also switched the

@@ -659,7 +659,7 @@ fn frame_channel_count(bytes: &[u8], header: &DtsFrameHeader) -> Result<usize, D
 /// * `0.0` — neither sync sequence appears at offset 0.
 ///
 /// Suitable as the `decoder_options_schema`-independent first-pass
-/// confidence used by [`oxideav_core::CodecRegistry::resolve_tag`].
+/// confidence used by [`oxideav_core::CodecResolver::resolve_tag`].
 pub fn probe_dts(bytes: &[u8]) -> Confidence {
     match detect_sync(bytes) {
         Ok(sync) => {
